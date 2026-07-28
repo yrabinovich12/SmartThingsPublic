@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<title>Footwork FC — 10-Minute Follow-Along Soccer Training</title>
+<style>
+  :root{
+    --pitch:#0b1410;        /* night-pitch ground */
+    --turf:#122019;         /* raised surface */
+    --turf-2:#18291f;       /* hover / inset */
+    --line:#24382c;         /* hairlines */
+    --chalk:#eaf4ec;        /* primary ink */
+    --chalk-dim:#9db3a4;    /* secondary ink */
+    --neon:#3ee6c1;         /* accent — gym-sign mint */
+    --neon-ink:#062019;
+    --lvl-beg:#6ecbf5;      /* beginner  */
+    --lvl-int:#f5c05a;      /* intermediate */
+    --lvl-adv:#f57a6e;      /* advanced */
+    --lvl-ath:#c99af5;      /* speed & power */
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--pitch);
+    color:var(--chalk);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  body::before{ /* faint pitch stripes */
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:repeating-linear-gradient(90deg,transparent 0 72px,rgba(255,255,255,.012) 72px 144px);
+  }
+  .shell{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:0 16px 96px}
+
+  /* ---------- header ---------- */
+  header{padding:22px 0 6px}
+  .crest{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .wordmark{
+    font-weight:900;font-style:italic;font-size:clamp(26px,7vw,34px);
+    letter-spacing:-.5px;line-height:1;text-transform:uppercase;
+  }
+  .wordmark em{font-style:italic;color:var(--neon)}
+  .tagline{margin-top:6px;color:var(--chalk-dim);font-size:13px;letter-spacing:.4px}
+  .streak{
+    background:var(--turf);border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px;text-align:center;flex-shrink:0;
+  }
+  .streak b{display:block;font-size:18px;color:var(--neon);font-variant-numeric:tabular-nums}
+  .streak span{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--chalk-dim)}
+
+  /* ---------- tabs ---------- */
+  nav{
+    position:sticky;top:0;z-index:20;background:linear-gradient(var(--pitch) 82%,transparent);
+    padding:14px 0 10px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
+  }
+  nav::-webkit-scrollbar{display:none}
+  .tab{
+    appearance:none;border:1px solid var(--line);background:var(--turf);color:var(--chalk-dim);
+    font:inherit;font-size:13px;font-weight:700;letter-spacing:.02em;
+    padding:9px 15px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  }
+  .tab[aria-selected="true"]{background:var(--neon);border-color:var(--neon);color:var(--neon-ink)}
+  .tab:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+
+  section[hidden]{display:none}
+  h2{
+    font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.01em;
+    font-size:20px;margin:26px 0 4px;
+  }
+  .sub{color:var(--chalk-dim);font-size:13.5px;line-height:1.55;margin:0 0 16px;max-width:56ch}
+
+  /* ---------- lesson cards ---------- */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+  .chip{
+    appearance:none;border:1px solid var(--line);background:transparent;color:var(--chalk-dim);
+    font:inherit;font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer;
+  }
+  .chip[aria-pressed="true"]{border-color:var(--chalk);color:var(--chalk)}
+  .cards{display:grid;gap:12px}
+  .card{
+    display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;
+    background:var(--turf);border:1px solid var(--line);border-radius:16px;
+    padding:12px;cursor:pointer;text-align:left;color:inherit;font:inherit;
+  }
+  .card:hover{background:var(--turf-2)}
+  .thumb{
+    position:relative;width:96px;height:96px;border-radius:12px;overflow:hidden;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:34px;
+    background:radial-gradient(circle at 30% 25%,rgba(62,230,193,.28),transparent 60%),var(--turf-2);
+  }
+  .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .thumb .done-badge{
+    position:absolute;top:6px;right:6px;background:var(--neon);color:var(--neon-ink);
+    width:22px;height:22px;border-radius:50%;font-size:13px;font-weight:900;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .card h3{margin:0 0 4px;font-size:15.5px;line-height:1.3;font-weight:800}
+  .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .lvl{
+    font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;
+    padding:3px 8px;border-radius:999px;color:var(--pitch);
+  }
+  .lvl.beg{background:var(--lvl-beg)} .lvl.int{background:var(--lvl-int)}
+  .lvl.adv{background:var(--lvl-adv)} .lvl.ath{background:var(--lvl-ath)}
+  .mins{font-size:12px;color:var(--chalk-dim);font-variant-numeric:tabular-nums}
+  .chan{font-size:12px;color:var(--chalk-dim)}
+
+  /* ---------- program ---------- */
+  .note{
+    background:var(--turf);border:1px solid var(--line);border-left:3px solid var(--neon);
+    border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.55;color:var(--chalk-dim);
+    margin:0 0 18px;
+  }
+  .note b{color:var(--chalk)}
+  .day{
+    background:var(--turf);border:1px solid var(--line);border-radius:16px;
+    margin-bottom:12px;overflow:hidden;
+  }
+  .day.today-ring{border-color:var(--neon)}
+  .day summary{
+    list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:12px;
+  }
+  .day summary::-webkit-details-marker{display:none}
+  .dow{
+    font-weight:900;font-style:italic;text-transform:uppercase;font-size:13px;
+    width:44px;flex-shrink:0;color:var(--neon);
+  }
+  .day-title{font-weight:800;font-size:15px;flex:1}
+  .day-len{font-size:12px;color:var(--chalk-dim);font-variant-numeric:tabular-nums;flex-shrink:0}
+  .day-body{padding:2px 16px 16px;border-top:1px solid var(--line)}
+  .step{
+    display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);
+  }
+  .step:last-child{border-bottom:none}
+  .step input[type=checkbox]{
+    appearance:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--chalk-dim);
+    background:transparent;cursor:pointer;flex-shrink:0;margin:1px 0 0;position:relative;
+  }
+  .step input[type=checkbox]:checked{background:var(--neon);border-color:var(--neon)}
+  .step input[type=checkbox]:checked::after{
+    content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    color:var(--neon-ink);font-size:14px;font-weight:900;
+  }
+  .step-main{flex:1;min-width:0}
+  .step-name{font-weight:700;font-size:14px;line-height:1.35}
+  .step-desc{font-size:12.5px;color:var(--chalk-dim);line-height:1.5;margin-top:2px}
+  .step-link{
+    appearance:none;border:none;background:none;color:var(--neon);font:inherit;font-size:12.5px;
+    font-weight:700;padding:0;cursor:pointer;margin-top:4px;
+  }
+  .step .mins{flex-shrink:0;margin-top:2px}
+
+  /* ---------- today ---------- */
+  .today-hero{
+    background:linear-gradient(135deg,rgba(62,230,193,.14),transparent 55%),var(--turf);
+    border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;
+  }
+  .today-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--neon);font-weight:800}
+  .today-hero h2{margin:6px 0 2px;font-size:24px}
+  .today-hero .sub{margin-bottom:0}
+
+  /* ---------- creators ---------- */
+  .creator{
+    display:flex;align-items:center;gap:14px;background:var(--turf);
+    border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;
+  }
+  .avatar{
+    width:52px;height:52px;border-radius:50%;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:24px;
+    background:radial-gradient(circle at 30% 25%,rgba(62,230,193,.3),transparent 65%),var(--turf-2);
+    border:1px solid var(--line);
+  }
+  .creator-main{flex:1;min-width:0}
+  .creator-main b{font-size:15px}
+  .creator-main p{margin:3px 0 6px;font-size:12.5px;color:var(--chalk-dim);line-height:1.5}
+  .creator-links{display:flex;gap:10px;flex-wrap:wrap}
+  .creator-links a{color:var(--neon);font-size:12.5px;font-weight:700;text-decoration:none}
+  .creator-links a:hover{text-decoration:underline}
+
+  /* ---------- lesson overlay ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:50;background:var(--pitch);overflow-y:auto;
+    padding:0 16px 60px;display:none;
+  }
+  .overlay.open{display:block}
+  .overlay-inner{max-width:680px;margin:0 auto}
+  .overlay-bar{
+    position:sticky;top:0;z-index:5;background:linear-gradient(var(--pitch) 75%,transparent);
+    padding:16px 0 10px;display:flex;align-items:center;gap:12px;
+  }
+  .back{
+    appearance:none;border:1px solid var(--line);background:var(--turf);color:var(--chalk);
+    font:inherit;font-weight:800;font-size:13px;border-radius:999px;padding:9px 16px;cursor:pointer;
+  }
+  .player-box{
+    position:relative;border-radius:16px;overflow:hidden;background:var(--turf-2);
+    border:1px solid var(--line);aspect-ratio:16/9;margin:6px 0 16px;
+  }
+  .player-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .play-fallback{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:10px;text-decoration:none;color:var(--chalk);
+    background:radial-gradient(circle at 50% 40%,rgba(62,230,193,.16),transparent 70%);
+  }
+  .play-btn{
+    width:64px;height:64px;border-radius:50%;background:var(--neon);color:var(--neon-ink);
+    display:flex;align-items:center;justify-content:center;font-size:26px;padding-left:5px;
+  }
+  .play-fallback span{font-weight:800;font-size:14px}
+  .play-fallback small{color:var(--chalk-dim);font-size:12px}
+  .lesson-title{font-weight:900;font-style:italic;font-size:22px;text-transform:uppercase;margin:0 0 6px;line-height:1.15}
+  .lesson-desc{color:var(--chalk-dim);font-size:14px;line-height:1.6;margin:10px 0 0;max-width:60ch}
+  .bullets{margin:14px 0 0;padding:0;list-style:none}
+  .bullets li{
+    padding:8px 0 8px 22px;position:relative;font-size:13.5px;color:var(--chalk-dim);line-height:1.5;
+  }
+  .bullets li::before{content:"◆";position:absolute;left:2px;color:var(--neon);font-size:9px;top:12px}
+
+  /* timer */
+  .timer{
+    margin:22px 0 8px;background:var(--turf);border:1px solid var(--line);border-radius:18px;
+    padding:20px;display:flex;align-items:center;gap:20px;
+  }
+  .dial{
+    width:118px;height:118px;border-radius:50%;flex-shrink:0;position:relative;
+    display:flex;align-items:center;justify-content:center;
+    background:conic-gradient(var(--neon) calc(var(--p,0)*1%),var(--turf-2) 0);
+  }
+  .dial::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--turf)}
+  .dial b{position:relative;font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .timer-main{flex:1}
+  .timer-label{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--chalk-dim);font-weight:800;margin-bottom:10px}
+  .timer-btns{display:flex;gap:8px;flex-wrap:wrap}
+  .tbtn{
+    appearance:none;font:inherit;font-weight:800;font-size:13px;border-radius:999px;
+    padding:10px 18px;cursor:pointer;border:1px solid var(--line);background:var(--turf-2);color:var(--chalk);
+  }
+  .tbtn.primary{background:var(--neon);border-color:var(--neon);color:var(--neon-ink)}
+  .complete-btn{
+    display:block;width:100%;appearance:none;font:inherit;font-weight:900;font-size:15px;
+    text-transform:uppercase;letter-spacing:.06em;border-radius:14px;padding:15px;cursor:pointer;
+    border:1px solid var(--line);background:var(--turf);color:var(--chalk);margin-top:14px;
+  }
+  .complete-btn.done{background:var(--neon);border-color:var(--neon);color:var(--neon-ink)}
+
+  footer{margin-top:40px;color:var(--chalk-dim);font-size:12px;line-height:1.6;max-width:60ch}
+  footer a{color:var(--neon)}
+  @media (max-width:430px){
+    .timer{flex-direction:column;align-items:stretch;text-align:center}
+    .dial{margin:0 auto}
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .overlay.open{animation:rise .22s ease}
+    @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  }
+</style>
+
+<div class="shell">
+  <header>
+    <div class="crest">
+      <div>
+        <div class="wordmark">Footwork <em>FC</em></div>
+        <div class="tagline">10-minute follow-along sessions · beginner to advanced</div>
+      </div>
+      <div class="streak"><b id="streakNum">0</b><span>day streak</span></div>
+    </div>
+  </header>
+
+  <nav role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" aria-selected="true" data-view="today">Today's Session</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="program">Weekly Program</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="library">Lesson Library</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="creators">Coaches to Follow</button>
+  </nav>
+
+  <section id="view-today"></section>
+
+  <section id="view-program" hidden>
+    <h2>Weekly Program</h2>
+    <p class="sub">Built for an <b>advanced 10-year-old</b>: high touch volume every day, two speed-and-power days, one match/free-play day and one light recovery day. Each session is 20–30 minutes.</p>
+    <div class="note">
+      <b>Parent note (ages 9–11):</b> at this age the win is <b>touches and movement quality</b>, not exhaustion. For jump/plyo work: grass or turf, soft landings, stop when form gets sloppy. Water nearby, and skip the plyo day if legs are sore from a match.
+    </div>
+    <div id="programList"></div>
+  </section>
+
+  <section id="view-library" hidden>
+    <h2>Lesson Library</h2>
+    <p class="sub">Every lesson is a real follow-along video — press play, put the ball down, and copy the screen for 10 minutes. Start the built-in timer to stay honest.</p>
+    <div class="filters" id="filters"></div>
+    <div class="cards" id="cardGrid"></div>
+  </section>
+
+  <section id="view-creators" hidden>
+    <h2>Coaches to Follow</h2>
+    <p class="sub">The accounts behind these lessons, plus the best follow-along training creators on TikTok and YouTube right now.</p>
+    <div id="creatorList"></div>
+  </section>
+
+  <footer>
+    Videos belong to their creators and open/play through YouTube &amp; TikTok. Lessons verified July 2026.
+    Progress is saved on this device only.
+  </footer>
+</div>
+
+<!-- lesson overlay -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
+  <div class="overlay-inner">
+    <div class="overlay-bar">
+      <button class="back" id="backBtn">‹ Back</button>
+      <div class="meta" id="ovMeta"></div>
+    </div>
+    <h1 class="lesson-title" id="ovTitle"></h1>
+    <div class="chan" id="ovChan"></div>
+    <div class="player-box" id="playerBox"></div>
+    <div class="timer">
+      <div class="dial" id="dial" style="--p:0"><b id="clock">10:00</b></div>
+      <div class="timer-main">
+        <div class="timer-label">Follow-along timer</div>
+        <div class="timer-btns">
+          <button class="tbtn primary" id="startBtn">Start</button>
+          <button class="tbtn" id="resetBtn">Reset</button>
+        </div>
+      </div>
+    </div>
+    <button class="complete-btn" id="completeBtn">Mark lesson complete</button>
+    <p class="lesson-desc" id="ovDesc"></p>
+    <ul class="bullets" id="ovBullets"></ul>
+  </div>
+</div>
+
+<script>
+/* ---------------- data ---------------- */
+const LESSONS = [
+  // BEGINNER
+  {id:"toetaps", yt:"KaktBhbJUyg", lvl:"beg", icon:"🦶", mins:10, title:"Toe Taps — 4 Ways", chan:"Coach Dad",
+   desc:"The lesson from your feed: toe taps, the first skill every player masters. Four variations — stationary, side-to-side, forward-back and spinning — made for U8–U12 players.",
+   bullets:["Ball of the foot touches the top of the ball — light and quick","Stay on your toes, arms out for balance","Eyes up for the last 30 seconds of each round","Advanced: add a 360° spin while tapping"]},
+  {id:"easymastery", yt:"4teGNQiB7XU", lvl:"beg", icon:"⚽", mins:10, title:"Easy Ball Mastery", chan:"7mlc",
+   desc:"Simple ball mastery exercises from pro footballer Michael Cunningham (7mlc). Sole rolls, foundations and tick-tocks — the base layer every other lesson builds on.",
+   bullets:["Small touches — ball stays inside a 1-yard box","Both feet get equal reps","Slow is smooth, smooth is fast"]},
+  {id:"coneweave", yt:"vnngDOCy9C8", lvl:"beg", icon:"🚧", mins:10, title:"Cone Weave Dribbling", chan:"Kreider Academy",
+   desc:"Six simple cone-weave patterns for beginners. Use cones, cups or shoes — anything in a line. Builds the close control you need before learning moves.",
+   bullets:["Set 4–6 markers about 1 big step apart","Inside-outside of both feet","Finish each rep with a burst of speed"]},
+  {id:"homemastery", yt:"MQ6pYNSFc-8", lvl:"beg", icon:"🏠", mins:10, title:"Ball Mastery at Home", chan:"365 Ball",
+   desc:"A 10-minute follow-along you can do in a garage or living room. No talking, just copy the screen — perfect for rainy days.",
+   bullets:["Needs about 2×2 yards of space","Socks off or flat shoes indoors","Keep the TV/phone at eye level so your head stays up"]},
+  // INTERMEDIATE
+  {id:"prolific1000", yt:"DiyYw_Scw7U", lvl:"int", icon:"🔥", mins:10, title:"1,000 Touches in 10 Minutes", chan:"Prolific Soccer",
+   desc:"The famous follow-along touch-volume workout — thousands of touches with every surface of both feet in ten minutes. This is the daily bread of serious youth players.",
+   bullets:["Match the on-screen rhythm exactly","Every surface: sole, inside, outside, laces","If you lose the ball, grab it and jump back in — don't restart"]},
+  {id:"soheil", yt:"-252rZPZuWA", lvl:"int", icon:"🎯", mins:10, title:"Ball Mastery Follow-Along", chan:"Soheil Var",
+   desc:"A classic 10-minute at-home follow-along with a clean progression from easy patterns to combo moves.",
+   bullets:["Combos link two moves — say them out loud as you do them","Rest only when the screen rests"]},
+  {id:"mastery10", yt:"yFLbExa6FNI", lvl:"int", icon:"⚡", mins:10, title:"10-Minute Ball Mastery", chan:"7mlc",
+   desc:"7mlc's core ball mastery session — the drills he used coming up through pro academies, in one 10-minute block.",
+   bullets:["V-pulls, roll-and-stops, La Croqueta patterns","Do the whole thing again with your weak foot leading"]},
+  {id:"control10", yt:"cnv0xrqs6z4", lvl:"int", icon:"🧲", mins:10, title:"Control in 10 Minutes", chan:"7mlc",
+   desc:"Seven simple exercises that make the ball feel stuck to your foot. Great as a pre-game activation or a second daily session.",
+   bullets:["Focus on touch weight — the ball should never get away","Perfect pre-match primer"]},
+  {id:"fastfeet0", yt:"gt_8BAWnUI8", lvl:"int", icon:"👟", mins:10, title:"Fast Feet — No Equipment", chan:"7mlc",
+   desc:"Ten footwork exercises to increase foot speed with zero equipment. No ball needed — this is the footwork engine behind quick dribblers.",
+   bullets:["Ground contact time as short as possible","Pump your arms — speed comes from everywhere","Do it in flat shoes on grass or turf"]},
+  {id:"maestro1", yt:"U3N_qXaqrtI", lvl:"int", icon:"🎼", mins:10, title:"Maestro Program — Day One", chan:"7mlc",
+   desc:"Day one of 7mlc's Maestro 2.0 program — a structured 10-minute session designed to be repeated as part of a weekly plan. If you love it, the whole program is on his channel.",
+   bullets:["Designed as a repeatable weekly block","Track how clean the last minute feels each week"]},
+  // ADVANCED
+  {id:"dynamic1000", yt:"qM7mpPEekac", lvl:"adv", icon:"💫", mins:10, title:"Dynamic 1,000+ Touch Workout", chan:"7mlc",
+   desc:"Ten dynamic ball-mastery exercises — moving patterns, direction changes and combinations. This is the main course for advanced youth players.",
+   bullets:["Every drill travels — no standing still","Explode out of each direction change","Head up on every fifth touch"]},
+  {id:"footwork10x", yt:"hC9s8N4RJ9U", lvl:"adv", icon:"🌀", mins:12, title:"10x Your Footwork — 1,000+ Touches", chan:"7mlc",
+   desc:"A full follow-along footwork gauntlet. Long blocks, short rests, and patterns that force both feet to work at match speed.",
+   bullets:["Match the video's tempo even when tired","Quality bar: the last round should look like the first"]},
+  {id:"totalcontrol", yt:"PdPHBd33R68", lvl:"adv", icon:"🧱", mins:12, title:"Total Ball Control + First Touch", chan:"7mlc",
+   desc:"Ten exercises covering ball mastery, passing and first touch. Add a wall and it becomes a complete technical session.",
+   bullets:["Use a wall or rebounder for the passing blocks","Cushion the ball — first touch sets up the second","Alternate feet every rep"]},
+  {id:"closecontrol", yt:"QqjaavLXdHs", lvl:"adv", icon:"🐍", mins:10, title:"Close Control Dribbling", chan:"7mlc",
+   desc:"Five small-space dribbling drills to beat defenders in tight areas — exactly the 1v1 toolkit an advanced 10-year-old should be building.",
+   bullets:["Tiny touches at speed — ball never leaves your shadow","Add a fake shoulder drop before each change of direction"]},
+  {id:"mastery15", yt:"uEQY-nnIxn4", lvl:"adv", icon:"⏱️", mins:15, title:"15-Minute Mastery Session", chan:"Alessandro",
+   desc:"A longer follow-along for days when 10 minutes feels easy. Continuous work with a slow burn — great weekend session.",
+   bullets:["Pace yourself — it's continuous","Water bottle within reach"]},
+  {id:"fastfeet10", yt:"lBSWMvNVLo4", lvl:"adv", icon:"💨", mins:10, title:"10 Fast Feet Exercises", chan:"7mlc",
+   desc:"7mlc's 2025 fast-feet follow-along for athletes — the footwork session that pairs perfectly with a plyo day, like the training clips on your feed.",
+   bullets:["Max effort 20–30 second blocks","Land quiet — noise means wasted force"]},
+  // SPEED & POWER
+  {id:"plyohiit", yt:"HKNFBNyuPM4", lvl:"ath", icon:"🚀", mins:12, title:"Plyometric Speed & Agility HIIT", chan:"Pierre's Elite Performance",
+   desc:"Follow-along at-home plyometric speed and agility session, no equipment. This is the 'speed and explosiveness' training from the TikToks — scaled to bodyweight so it's safe for youth players.",
+   bullets:["Grass or turf, never concrete","Quality beats reps: stop each set when form breaks","10-year-old scaling: take the low-impact option when shown"]},
+  {id:"plyospeed", yt:"gP8xKFSRrps", lvl:"ath", icon:"🧨", mins:10, title:"Plyometrics for Speed — Soccer Specific", chan:"Triformance",
+   desc:"Soccer-specific plyometric patterns for first-step explosiveness — bounds, hops and reactive jumps built around game movements.",
+   bullets:["Full rest between sets — power work is not cardio","Soft, silent landings with bent knees","2 rounds max for youth players"]},
+  {id:"core10", yt:"Jc75w4ksvLg", lvl:"ath", icon:"🛡️", mins:10, title:"Core for Footballers", chan:"7mlc",
+   desc:"A 10-minute follow-along core session built for football movements — the strength layer that protects growing players and powers every sprint and strike.",
+   bullets:["Slow and controlled — no swinging","Breathe out on the hard part","Perfect on ball-mastery days as a finisher"]},
+];
+
+const LVL_LABEL = {beg:"Beginner", int:"Intermediate", adv:"Advanced", ath:"Speed & Power"};
+
+const PROGRAM = [
+  {dow:"Mon", title:"Touch Volume", len:"25 min", steps:[
+    {name:"Warm-up: toe taps + tick-tocks", desc:"2 minutes on your own, building speed", mins:"3"},
+    {lesson:"dynamic1000"},
+    {lesson:"core10"},
+  ]},
+  {dow:"Tue", title:"Speed & Explosiveness", len:"25 min", steps:[
+    {name:"Warm-up: skips, side shuffles, 3 easy accelerations", desc:"Get warm before any jumping", mins:"4"},
+    {lesson:"fastfeet10"},
+    {lesson:"plyohiit"},
+  ]},
+  {dow:"Wed", title:"Close Control & 1v1", len:"25 min", steps:[
+    {lesson:"closecontrol"},
+    {lesson:"control10"},
+    {name:"Challenge: beat-the-cone slalom", desc:"5 timed runs through your cone line — record your best", mins:"5"},
+  ]},
+  {dow:"Thu", title:"Total Control + Wall Work", len:"25 min", steps:[
+    {lesson:"totalcontrol"},
+    {name:"Wall passing", desc:"50 passes each foot: inside, laces, one-touch", mins:"6"},
+    {name:"Juggling ladder", desc:"Beat yesterday's record. Feet only, then feet + thighs", mins:"5"},
+  ]},
+  {dow:"Fri", title:"Footwork Overload", len:"25 min", steps:[
+    {lesson:"footwork10x"},
+    {lesson:"fastfeet0"},
+  ]},
+  {dow:"Sat", title:"Match Day / Free Play", len:"open", steps:[
+    {name:"Play!", desc:"Game, scrimmage, park with friends — free play is training too", mins:"—"},
+    {lesson:"control10", optional:"Pre-game primer (optional)"},
+  ]},
+  {dow:"Sun", title:"Recovery + Skills for Fun", len:"15 min", steps:[
+    {lesson:"easymastery"},
+    {name:"Stretch + freestyle", desc:"5 minutes easy stretching, then try one trick just for fun", mins:"5"},
+    {name:"Weekly juggling test", desc:"3 attempts, write down your best score", mins:"—"},
+  ]},
+];
+
+const CREATORS = [
+  {icon:"🎓", name:"7mlc — Michael Cunningham", desc:"Pro footballer; the most complete library of follow-along ball mastery, footwork and dribbling sessions on the internet. Most lessons in this app are his.",
+   links:[["YouTube","https://www.youtube.com/@7mlc"],["TikTok","https://www.tiktok.com/@7mlc"]]},
+  {icon:"🔥", name:"Prolific Soccer", desc:"Huge on TikTok for no-equipment touch-volume workouts, faster-feet drills and dribbling sessions. The '1,000 touches' lesson is theirs.",
+   links:[["TikTok","https://www.tiktok.com/@prolific.soccer"],["YouTube","https://www.youtube.com/@ProlificSoccer"]]},
+  {icon:"🚀", name:"plyo.lad", desc:"The speed-and-explosiveness account from your screenshots — banded toe taps, box work and plyometric progressions for footballers.",
+   links:[["TikTok","https://www.tiktok.com/@plyo.lad"]]},
+  {icon:"🏋️", name:"Pierre's Elite Performance", desc:"Follow-along speed, agility and plyometric HIIT sessions that need zero equipment — great athletic base work for youth players.",
+   links:[["YouTube","https://www.youtube.com/@PierresElitePerformance"]]},
+  {icon:"👨‍👦", name:"Coach Dad", desc:"Ball mastery broken down for U8–U12 kids, taught patiently and progression-first — where the toe-taps lesson comes from.",
+   links:[["YouTube","https://www.youtube.com/@CoachDadSoccer"]]},
+  {icon:"⚽", name:"Simply Soccer", desc:"New videos several times a week, from first-year beginners to advanced — drills, tips and follow-alongs for every level.",
+   links:[["YouTube","https://www.youtube.com/@SimplySoccer"]]},
+  {icon:"🎩", name:"AllAttack", desc:"Skill moves and flashy dribbling broken into easy steps — perfect when your player wants to learn 'that move' from a match.",
+   links:[["YouTube","https://www.youtube.com/channel/UC0Ik25PHaiHCbfGrzu-lBFQ"]]},
+];
+
+/* ---------------- storage ---------------- */
+const store = {
+  get(k,f){ try{ const v = localStorage.getItem("ffc:"+k); return v===null? f : JSON.parse(v);}catch(e){return f} },
+  set(k,v){ try{ localStorage.setItem("ffc:"+k, JSON.stringify(v)); }catch(e){} },
+};
+let doneLessons = store.get("done",{});      // {lessonId: true}
+let dayChecks   = store.get("checks",{});    // {"Mon:0": true}
+let activeDates = store.get("dates",[]);     // ["2026-07-28", ...]
+
+function todayKey(){ const d=new Date(); return d.toISOString().slice(0,10); }
+function touchStreak(){
+  const t = todayKey();
+  if(!activeDates.includes(t)){ activeDates.push(t); activeDates = activeDates.slice(-120); store.set("dates",activeDates); }
+  renderStreak();
+}
+function renderStreak(){
+  const set = new Set(activeDates);
+  let n=0; const d=new Date();
+  for(;;){ const k=d.toISOString().slice(0,10); if(set.has(k)){n++; d.setDate(d.getDate()-1);} else break; }
+  document.getElementById("streakNum").textContent = n;
+}
+
+/* ---------------- embeds vs link-only detection ---------------- */
+let embedsOK = false;
+const probe = new Image();
+probe.onload = () => { embedsOK = true; document.querySelectorAll(".thumb[data-yt]").forEach(t=>{
+  const img=document.createElement("img"); img.alt=""; img.src="https://img.youtube.com/vi/"+t.dataset.yt+"/mqdefault.jpg";
+  t.prepend(img);
+});};
+probe.src = "https://img.youtube.com/vi/dQw4w9WgXcQ/default.jpg";
+
+/* ---------------- tabs ---------------- */
+const views = ["today","program","library","creators"];
+document.querySelectorAll(".tab").forEach(tab=>{
+  tab.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected", t===tab ? "true":"false"));
+    views.forEach(v=>document.getElementById("view-"+v).hidden = v!==tab.dataset.view);
+    window.scrollTo({top:0});
+  });
+});
+
+/* ---------------- library ---------------- */
+const FILTERS = [["all","All"],["beg","Beginner"],["int","Intermediate"],["adv","Advanced"],["ath","Speed & Power"]];
+let activeFilter = "all";
+const filterWrap = document.getElementById("filters");
+FILTERS.forEach(([key,label])=>{
+  const b=document.createElement("button");
+  b.className="chip"; b.textContent=label; b.setAttribute("aria-pressed", key===activeFilter);
+  b.addEventListener("click",()=>{ activeFilter=key;
+    filterWrap.querySelectorAll(".chip").forEach((c,i)=>c.setAttribute("aria-pressed", FILTERS[i][0]===key));
+    renderCards();
+  });
+  filterWrap.appendChild(b);
+});
+
+function cardEl(l){
+  const btn=document.createElement("button");
+  btn.className="card";
+  btn.innerHTML =
+    '<div class="thumb" data-yt="'+l.yt+'">'+l.icon+
+      (doneLessons[l.id]?'<div class="done-badge">✓</div>':'')+
+    '</div>'+
+    '<div><h3>'+l.title+'</h3>'+
+    '<div class="meta"><span class="lvl '+l.lvl+'">'+LVL_LABEL[l.lvl]+'</span>'+
+    '<span class="mins">'+l.mins+' min</span><span class="chan">· '+l.chan+'</span></div></div>';
+  btn.addEventListener("click",()=>openLesson(l.id));
+  return btn;
+}
+function renderCards(){
+  const grid=document.getElementById("cardGrid"); grid.innerHTML="";
+  LESSONS.filter(l=>activeFilter==="all"||l.lvl===activeFilter).forEach(l=>grid.appendChild(cardEl(l)));
+  if(embedsOK) probe.onload();
+}
+
+/* ---------------- program ---------------- */
+const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function stepRow(day, idx, s){
+  const l = s.lesson ? LESSONS.find(x=>x.id===s.lesson) : null;
+  const key = day.dow+":"+idx;
+  const row=document.createElement("div"); row.className="step";
+  const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=!!dayChecks[key];
+  cb.setAttribute("aria-label","Done: "+(l?l.title:s.name));
+  cb.addEventListener("change",()=>{ dayChecks[key]=cb.checked; store.set("checks",dayChecks); if(cb.checked) touchStreak(); });
+  const main=document.createElement("div"); main.className="step-main";
+  if(l){
+    main.innerHTML='<div class="step-name">'+(s.optional? s.optional+": " : "")+l.title+'</div>'+
+      '<div class="step-desc">'+l.chan+' · follow-along video</div>';
+    const go=document.createElement("button"); go.className="step-link"; go.textContent="▶ Open lesson";
+    go.addEventListener("click",()=>openLesson(l.id)); main.appendChild(go);
+  }else{
+    main.innerHTML='<div class="step-name">'+s.name+'</div><div class="step-desc">'+s.desc+'</div>';
+  }
+  const m=document.createElement("span"); m.className="mins"; m.textContent=(l? l.mins : s.mins)+(l||s.mins!=="—"?" min":"");
+  row.append(cb,main,m); return row;
+}
+function dayCard(day, open){
+  const det=document.createElement("details"); det.className="day"+(open?" today-ring":""); if(open) det.open=true;
+  const sum=document.createElement("summary");
+  sum.innerHTML='<span class="dow">'+day.dow+'</span><span class="day-title">'+day.title+'</span><span class="day-len">'+day.len+'</span>';
+  const body=document.createElement("div"); body.className="day-body";
+  day.steps.forEach((s,i)=>body.appendChild(stepRow(day,i,s)));
+  det.append(sum,body); return det;
+}
+function renderProgram(){
+  const wrap=document.getElementById("programList"); wrap.innerHTML="";
+  const todayDow = DOW[new Date().getDay()];
+  PROGRAM.forEach(d=>wrap.appendChild(dayCard(d, d.dow===todayDow)));
+}
+
+/* ---------------- today ---------------- */
+function renderToday(){
+  const el=document.getElementById("view-today"); el.innerHTML="";
+  const todayDow = DOW[new Date().getDay()];
+  const day = PROGRAM.find(d=>d.dow===todayDow);
+  const hero=document.createElement("div"); hero.className="today-hero";
+  hero.innerHTML='<div class="today-eyebrow">'+
+    new Date().toLocaleDateString(undefined,{weekday:"long", month:"long", day:"numeric"})+
+    '</div><h2>'+day.title+'</h2><p class="sub">Today’s session · '+day.len+
+    (day.len!=="open"?" · check off each block as you finish":"")+'</p>';
+  el.appendChild(hero);
+  day.steps.forEach((s,i)=>el.appendChild(stepRow(day,i,s)));
+  const hint=document.createElement("p"); hint.className="sub"; hint.style.marginTop="18px";
+  hint.textContent="Want a different session? The full week is under Weekly Program, and every video lives in the Lesson Library.";
+  el.appendChild(hint);
+}
+
+/* ---------------- lesson overlay ---------------- */
+const overlay=document.getElementById("overlay");
+let currentLesson=null, timerInt=null, remaining=600, total=600;
+
+function openLesson(id){
+  const l=LESSONS.find(x=>x.id===id); if(!l) return;
+  currentLesson=l;
+  document.getElementById("ovTitle").textContent=l.title;
+  document.getElementById("ovChan").textContent=l.chan+" · "+l.mins+" min follow-along";
+  document.getElementById("ovMeta").innerHTML='<span class="lvl '+l.lvl+'">'+LVL_LABEL[l.lvl]+'</span>';
+  document.getElementById("ovDesc").textContent=l.desc;
+  document.getElementById("ovBullets").innerHTML=l.bullets.map(b=>"<li>"+b+"</li>").join("");
+  const box=document.getElementById("playerBox");
+  const watchURL="https://www.youtube.com/watch?v="+l.yt;
+  if(embedsOK){
+    box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+l.yt+'?rel=0" title="'+l.title+
+      '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+  }else{
+    box.innerHTML='<a class="play-fallback" href="'+watchURL+'" target="_blank" rel="noopener">'+
+      '<div class="play-btn">▶</div><span>Play on YouTube</span><small>'+l.chan+' · opens in the YouTube app</small></a>';
+  }
+  stopTimer(); total=remaining=l.mins*60; paintClock();
+  updateCompleteBtn();
+  overlay.classList.add("open"); document.body.style.overflow="hidden";
+}
+function closeLesson(){ overlay.classList.remove("open"); document.body.style.overflow=""; stopTimer();
+  const box=document.getElementById("playerBox"); box.innerHTML=""; renderCards(); renderToday(); renderProgram(); }
+document.getElementById("backBtn").addEventListener("click",closeLesson);
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&overlay.classList.contains("open")) closeLesson(); });
+
+function paintClock(){
+  const m=String(Math.floor(remaining/60)).padStart(2,"0"), s=String(remaining%60).padStart(2,"0");
+  document.getElementById("clock").textContent=m+":"+s;
+  document.getElementById("dial").style.setProperty("--p", (100*(total-remaining)/total).toFixed(1));
+}
+function beep(n){ try{
+  const ctx=new (window.AudioContext||window.webkitAudioContext)();
+  for(let i=0;i<n;i++){ const o=ctx.createOscillator(), g=ctx.createGain();
+    o.connect(g); g.connect(ctx.destination); o.frequency.value=880; o.type="sine";
+    const t=ctx.currentTime+i*.35; g.gain.setValueAtTime(.0001,t);
+    g.gain.exponentialRampToValueAtTime(.3,t+.03); g.gain.exponentialRampToValueAtTime(.0001,t+.28);
+    o.start(t); o.stop(t+.3);}
+}catch(e){} }
+function stopTimer(){ clearInterval(timerInt); timerInt=null; document.getElementById("startBtn").textContent="Start"; }
+document.getElementById("startBtn").addEventListener("click",()=>{
+  if(timerInt){ stopTimer(); return; }
+  document.getElementById("startBtn").textContent="Pause";
+  timerInt=setInterval(()=>{
+    remaining--;
+    if(remaining===Math.floor(total/2)) beep(1);
+    if(remaining<=0){ remaining=0; stopTimer(); beep(3); }
+    paintClock();
+  },1000);
+});
+document.getElementById("resetBtn").addEventListener("click",()=>{ stopTimer(); remaining=total; paintClock(); });
+
+const completeBtn=document.getElementById("completeBtn");
+function updateCompleteBtn(){
+  const done=!!doneLessons[currentLesson.id];
+  completeBtn.classList.toggle("done",done);
+  completeBtn.textContent = done ? "✓ Completed — tap to undo" : "Mark lesson complete";
+}
+completeBtn.addEventListener("click",()=>{
+  if(doneLessons[currentLesson.id]) delete doneLessons[currentLesson.id];
+  else { doneLessons[currentLesson.id]=true; touchStreak(); beep(2); }
+  store.set("done",doneLessons); updateCompleteBtn();
+});
+
+/* ---------------- creators ---------------- */
+function renderCreators(){
+  const wrap=document.getElementById("creatorList"); wrap.innerHTML="";
+  CREATORS.forEach(c=>{
+    const div=document.createElement("div"); div.className="creator";
+    div.innerHTML='<div class="avatar">'+c.icon+'</div><div class="creator-main"><b>'+c.name+'</b><p>'+c.desc+'</p>'+
+      '<div class="creator-links">'+c.links.map(([n,u])=>'<a href="'+u+'" target="_blank" rel="noopener">'+n+' ↗</a>').join("")+'</div></div>';
+    wrap.appendChild(div);
+  });
+}
+
+/* ---------------- boot ---------------- */
+renderStreak(); renderCards(); renderProgram(); renderToday(); renderCreators();
+</script>
+
+</body>
+</html>
